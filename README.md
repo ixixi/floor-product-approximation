@@ -2,7 +2,7 @@
 
 [Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-Lean 4 proofs of the product limit, the transfer of uniform finite-stage inequalities to that limit, and consequences for integer linear forms. The transfer and its Diophantine consequences **assume** a finite-stage estimate. The repository does not contain a proof of the Subspace Theorem or of that estimate.
+The [combined Lean proof](adelic/Paper.lean) establishes the sharp finite coefficient region, the exact exponents $w_d(\Theta)=d$ for all $d\ge1$, and the box counting errors for rotations by distinct nonzero powers. The [varying-exponent theorem](adelic/VaryingResult.lean) allows the exponents to change order at every stage. The results apply to the floors of powers of any nonintegral rational base greater than one, including perturbations as specified below.
 
 ## Products
 
@@ -17,7 +17,7 @@ The Lean index $n$ corresponds to $j=n+1$. The theorem [`product_limit`](FloorPr
 
 ## Arithmetic hypothesis and conclusions
 
-The intended arithmetic setting is a nonintegral rational $A>1$. Fix $h\ge 2$ distinct integer exponents $e_i$ with minimum gap $k$. For $x\in\mathbb Z^h$ set
+The direct bound assumes a nonintegral rational $A>1$. Fix $h\ge 2$ distinct integer exponents $e_i$ with minimum gap $k$. For $x\in\mathbb Z^h$ set
 
 $$
 H=\max_i |x_i|,\qquad B=\prod_i\max(1,|x_i|),\qquad
@@ -26,15 +26,34 @@ $$
 
 [`FiniteEstimate T e k`](FloorProduct/Forms.lean) states that for every $\epsilon,\eta>0$, at all sufficiently large stages, **every** vector with $1\le H\le T_j^{k-\epsilon}$ satisfies $W_x(\theta_j)\ge T_j^{-\eta}$. The stage threshold is independent of $x$. The theorem [`boundary`](FloorProduct/Basic.lean) exhibits an exact two-term relation at the endpoint scale.
 
-Given this hypothesis, [`floor_transfer` and `perturbation_transfer`](FloorProduct/LimitTransfer.lean) prove $W_x(\Theta)\ge H^{-\epsilon}$ for every $\epsilon>0$ and all sufficiently large heights. Each uses the finite-stage bound for its own sequence.
+For nonnegative coordinate bounds $\mu_i$, the coefficient condition is
 
-| Module | Further results in the namespace `FloorProduct` |
-|---|---|
-| [Consequences](FloorProduct/Consequences.lean) | `LimitEstimate.sparse` and `LimitEstimate.nonzero` give a height bound and exclude exact relations. `floor_transcendental` assumes the finite-stage bounds for all consecutive supports. |
-| [Optimality](FloorProduct/Optimality.lean) | `LimitEstimate.optimal` proves the sharp exponent $h-1$ by pigeonholing. `floor_exponent` gives $w_d=d$ for consecutive exponents, conditional on the corresponding finite estimate. The formulation uses coefficient vectors of unbounded height. |
-| [Separation](FloorProduct/Separation.lean) | `floor_separation` and `limit_separation` give multiplicative lower bounds for distance to the nearest integer after adjoining exponent zero. Box discrepancy estimates are outside the formalization. |
-| [Region](FloorProduct/Region.lean) | `BoxEstimate.finite` derives the common height cap from the coefficient-wise hypothesis. `Region.shift` treats all subsets at one scale. |
-| [RankBound](FloorProduct/RankBound.lean) | `differential_loss` and `rank_bound` prove the numerical and rank inequalities given the required minor estimates and dimension step. |
+$$
+\sum_{i\in J}\mu_i-\max_{i\in J}\mu_i < \max_{i\in J}e_i-\min_{i\in J}e_i \qquad (|J|\ge2).
+$$
+
+The [converse](FloorProduct/Converse.lean) holds for all real $A>1$ and positive integer sequences satisfying the small-error assumption. At all sufficiently large stages, `box_converse` produces a nonzero exact relation supported on the offending subset. Strict reversal gives the original box and equality allows one fixed enlargement. `relation_of_not_region` selects a subset directly from failure of `Region`.
+
+For floors the two-term relation fits the common side $P_j^k$ at **every stage**. This follows from $N_j^2\le P_j$ by induction. [SharpRegion](FloorProduct/SharpRegion.lean) proves this obstruction, the reduction to consecutive blocks and the closure description. It also proves that eventual absence of exact relations throughout a relative neighbourhood forces the strict inequalities. The theorem `rational_region` identifies both relative interiors with the strict region.
+
+## From a fixed block to the limit
+
+[Theorem 1.1](adelic/RankReal.lean) takes a reduced base $a/b$ with $a>b>1$, a positive integer sequence satisfying the small-error condition, and distinct integral exponents with prescribed minimum gap. The proof of `finite_estimates` supplies all rank and minor estimates. The following results can also be used separately.
+
+| Result | Lean proof |
+| --- | --- |
+| Nonvanishing on a fixed block | [`block_nonvanishing`](adelic/FloorArithmetic.lean) |
+| Proposition 3.2 with $o(M)$ in each real bound | [`Rank.asymptotic_block_bound`](adelic/Asymptotic.lean) |
+| Successive projected gcds and the dimension estimate for a finite family | [`Rank.pivot_ideals`](adelic/PivotIdeals.lean), [`Rank.ideal_bound`](adelic/RankIdealBound.lean) |
+| Real projection using the cleared Laurent row | [`Rank.real_projection`](adelic/RankReal.lean) |
+| Proposition 4.1 for general Laurent monomials, including one variable | [`Geometry.profile_bound`](adelic/ProfileBound.lean) |
+| Strict region, common endpoint obstruction and exact relative interiors | [`rational_boxes`, `floor_finite_sharp`, `rational_region`](adelic/Paper.lean) |
+| Theorem 1.2, including transcendence and optimal polynomial exponents | [`rational_limit`](adelic/Paper.lean) |
+| Theorem 1.3, uniform over all starting indices and rectangles | [`rational_discrepancy`](adelic/Paper.lean) |
+
+## Varying exponents
+
+Let $u_{ij}$ be bounded integers with $|u_{ij}-u_{\ell j}|\ge2$ for $i\ne\ell$ at all sufficiently large stages. For $\xi_{i,n}=\prod_{j\le n} U_j^{u_{ij}}$, the sufficient box conditions depend only on the final column $u_{\cdot n}$. In [Theorem 5.1](adelic/VaryingResult.lean), `Varying.last_box` gives the lower bound $X_n^{-\eta}$ for the weighted form at every sufficiently late stage satisfying those inequalities. Taking $k_n$ to be the minimum gap in that column, `Varying.last_gap` covers $H\le X_n^{k_n-\epsilon}$. The limit bound $H^{-\epsilon}$ is part of `Varying.all_estimates`.
 
 ## Reproduce the checks
 
@@ -42,10 +61,25 @@ Use elan, Lean 4.36.0 and the committed Lake manifest. The pinned [mathlib revis
 
 ```sh
 lake resolve-deps
-lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Summable Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Analysis.Calculus.Deriv.ZPow Mathlib.RingTheory.Algebraic.Defs Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Tactic.Ring
+lake exe cache get Mathlib.Algebra.Polynomial.OfFn Mathlib.Analysis.Calculus.Deriv.ZPow Mathlib.Analysis.SpecialFunctions.Log.Summable Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Matrix.Determinant.Basic Mathlib.RingTheory.Algebraic.Defs Mathlib.Tactic.FieldSimp Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
 lake build
 lake env lean -DwarningAsError=true checks/Examples.lean
 lake env lean -DwarningAsError=true checks/Verify.lean
+lake env lean -DwarningAsError=true checks/Applications.lean
 ```
 
-[Examples](checks/Examples.lean) checks the first three stages at $A=3/2$, an endpoint relation, negative powers and a zero coefficient. [Verify](checks/Verify.lean) prints definitions, theorem types and axiom dependencies. The 32 inspected proofs use only `propext`, `Classical.choice` and `Quot.sound`. Explicit hypotheses are visible in the theorem types.
+[Examples](checks/Examples.lean) checks the first three stages at $A=3/2$, an endpoint relation, negative powers and a zero coefficient. [Verify](checks/Verify.lean) prints definitions, theorem types and axiom dependencies. [Application checks](checks/Applications.lean) include boundary cases and a separate audit. The 132 proofs inspected by `Verify` and 57 by `Applications` use only `propext`, `Classical.choice` and `Quot.sound`.
+
+The [adelic package](adelic/lakefile.toml) uses Lean 4.35.0-rc3 to match the pinned [Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc) and [rational-power-floor-rigidity](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a) libraries. Run the following commands from the repository root using elan. This package compiles shared modules from the parent directory with its own dependencies.
+
+```sh
+cd adelic
+lake resolve-deps
+lake exe cache get
+lake build
+for file in Verify*.lean RankVerify.lean; do
+  lake env lean -DautoImplicit=false -DwarningAsError=true "$file" || exit 1
+done
+```
+
+The combined checks cover 321 distinct declarations. Only `propext`, `Classical.choice` and `Quot.sound` occur in their axiom lists. The checks in [VerifyPaper](adelic/VerifyPaper.lean) and [VerifyVarying](adelic/VerifyVarying.lean) print the final types as well as the axiom lists.
