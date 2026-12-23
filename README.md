@@ -1,5 +1,7 @@
 # Multiplicative approximation for products of integer parts
 
+[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
 Lean 4 proofs of the product limit, the transfer of uniform finite-stage inequalities to that limit, and consequences for integer linear forms. The transfer and its Diophantine consequences **assume** a finite-stage estimate. The repository does not contain a proof of the Subspace Theorem or of that estimate.
 
 ## Products
