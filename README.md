@@ -70,7 +70,7 @@ lake env lean -DwarningAsError=true checks/Applications.lean
 
 [Examples](checks/Examples.lean) checks the first three stages at $A=3/2$, an endpoint relation, negative powers and a zero coefficient. [Verify](checks/Verify.lean) prints definitions, theorem types and axiom dependencies. [Application checks](checks/Applications.lean) include boundary cases and a separate audit. The 132 proofs inspected by `Verify` and 57 by `Applications` use only `propext`, `Classical.choice` and `Quot.sound`.
 
-The [adelic package](adelic/lakefile.toml) uses Lean 4.35.0-rc3 to match the pinned [Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc) and [rational-power-floor-rigidity](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a) libraries. Run the following commands from the repository root using elan. This package compiles shared modules from the parent directory with its own dependencies.
+The [adelic package](adelic/lakefile.toml) uses Lean 4.35.0-rc3 to match the pinned [Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc) and [rational-power-floor-rigidity at 5094f5c](https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205) libraries. Run the following commands from the repository root using elan. This package compiles shared modules from the parent directory with its own dependencies.
 
 ```sh
 cd adelic
@@ -83,3 +83,22 @@ done
 ```
 
 The combined checks cover 321 distinct declarations. Only `propext`, `Classical.choice` and `Quot.sound` occur in their axiom lists. The checks in [VerifyPaper](adelic/VerifyPaper.lean) and [VerifyVarying](adelic/VerifyVarying.lean) print the final types as well as the axiom lists.
+
+## Independent statements
+
+The [Comparator configuration](adelic/comparator.json) pairs the [statements](adelic/ProductReview/Challenge.lean) with their [proofs](adelic/ProductReview/Solution.lean). The statement file imports only mathlib. Its three intentional proof placeholders are isolated from the solution.
+
+| Declaration in `ProductCertificate` | Scope |
+| --- | --- |
+| `boxes` | Finite lower bound in Theorem 1.1 and both relative interiors |
+| `limit` | Multiplicative bound, ordinary exponents, transcendence and all polynomial exponents in Theorem 1.2 |
+| `discrepancy` | Both counting estimates of Theorem 1.3, uniformly in the starting integer and the rectangle |
+
+For the converse at arbitrary real bases, including the fixed enlargement at equality, see [box_converse](FloorProduct/Converse.lean). For the products with varying exponents in Theorem 5.1 see [VaryingResult](adelic/VaryingResult.lean).
+
+After building the adelic package, run the optional comparison from `adelic/` on Linux with bubblewrap.
+
+```sh
+lake build ProductReview.Challenge ProductReview.Solution
+lake comparator
+```

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ProductReview.Challenge",
+  "solution_module": "ProductReview.Solution",
+  "theorem_names": [
+    "ProductCertificate.boxes",
+    "ProductCertificate.limit",
+    "ProductCertificate.discrepancy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
