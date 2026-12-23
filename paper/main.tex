@@ -23,7 +23,7 @@ pdftitle={Multiplicative Diophantine approximation for products of integer parts
 \newcommand{\cM}{\mathcal M}
 \newcommand{\htp}{\mathcal H}
 \newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\repo}{https://github.com/ixixi/floor-product-approximation/tree/302aa9ee3aae1762b8baeeab97d9b6edb43e0a42}
+\newcommand{\repo}{https://github.com/ixixi/floor-product-approximation/tree/dee99d853c9cc75761e9a22ce031064e2fc0c82b}
 \title{\bfseries Multiplicative Diophantine approximation for products of integer parts of rational powers}
 \author{YURI ODAGIRI}
 \date{Preprint \enspace$\cdot$\enspace 23 December 2026}
@@ -33,6 +33,9 @@ pdftitle={Multiplicative Diophantine approximation for products of integer parts
 \begin{abstract}
 Let $A>1$ be a nonintegral rational number, $P_j=\fl{A^{3^j}}$ and $\theta_j=P_j/(P_1\cdots P_{j-1})^2$. For fixed distinct integers $e_i$ we study nonzero integer vectors $x$ with $|x_i|\le P_j^{\mu_i}$. Put $H=\max_i|x_i|$ and $B=\prod_i\max(1,|x_i|)$. We determine, relative to the nonnegative orthant, the interior of the region of exponents $\mu_i$ for which
 $(B/H)|\sum_i x_i\theta_j^{e_i}|\ge P_j^{-o(1)}$ uniformly in $x$. The same region is the interior for eventual absence of exact relations. For floors the critical common bound $P_j^k$, where $k$ is the minimum gap between exponents, admits an exact relation at every stage. At the limit $\theta$ we obtain a multiplicative lower bound implying $w_d(\theta)=d$ for every $d\ge1$. Rotations by distinct nonzero integral powers of $\theta$ have absolute counting error $O_\eta(N^\eta)$ in boxes for every $\eta>0$. The strict inequalities and the limit results persist for positive integers $T_j$ with $\log(1+|T_j-A^{3^j}|)=o(3^j)$. We also obtain finite and limiting bounds for products whose exponents vary with the stage and may change order.
+\par\smallskip
+{\footnotesize\noindent\textit{2020 Mathematics Subject Classification.} 11J82, 11J87, 11K38.\par
+\noindent\textit{Keywords.} Multiplicative approximation, integer parts, infinite products, discrepancy.\par}
 \end{abstract}
 
 \section{The finite and infinite problems}
@@ -518,13 +521,13 @@ Choose $0<\sigma<\min(k/3,\eta/3)$ and $2m\sigma>k$. Set $K=\fl{p^{k-\sigma}/4}$
 \end{proof}
 
 \section{Formal verification and scope}\label{verification}
-The \href{\repo}{Lean 4 development} proves Theorems~\ref{main}, \ref{limit}, \ref{boxes} and~\ref{vary} under the stated hypotheses. It indexes the factors from zero. The root package uses Lean 4.36.0 for the elementary and analytic arguments. The separate \code{adelic} package uses Lean 4.35.0-rc3 with pinned versions of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Subspace-Theorems} and \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a}{rational-power-floor-rigidity}. It compiles the shared modules with its own toolchain. The declarations below are in the namespace \code{FloorProduct}.
+The proofs of Theorems~\ref{main}, \ref{limit}, \ref{boxes} and~\ref{vary} are in the \href{\repo}{Lean 4 library} (verified revision \code{dee99d8}). The formalization indexes the factors from zero. The root package uses Lean 4.36.0 for the elementary and analytic arguments. The current \href{https://github.com/ixixi/floor-product-approximation/tree/dee99d853c9cc75761e9a22ce031064e2fc0c82b/adelic}{\code{adelic} package} uses Lean 4.35.0-rc3 with pinned versions of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Subspace-Theorems} (\code{e345643}) and \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205}{rational-power-floor-rigidity} (\code{5094f5c}). It compiles the shared modules with its own toolchain. The declarations below are in the namespace \code{FloorProduct}.
 
 \paragraph{Arithmetic and geometry.}
 The theorem \code{block\_nonvanishing} gives Lemma~\ref{generic}. The Lean proof encodes eventual relations using an ultrafilter. In the namespace \code{Rank}, \code{pivot\_ideals} proves Lemma~\ref{gcd}, and \code{ideal\_bound} gives \eqref{two}. The theorem \code{asymptotic\_block\_bound} proves Proposition~\ref{lower} with the $o(M)$ errors at the real place. The formalization constructs both weighted families and applies the Subspace Theorem to their common span. The proof of \code{Geometry.profile\_bound} gives Proposition~\ref{upper} for the general exponent array.
 
 \paragraph{From blocks to products.}
-The theorem \code{finite\_estimates} combines the bounds. The formal proof rounds costs on a fixed grid in place of taking limits of logarithms. The file \code{adelic/Paper.lean} gives \code{rational\_boxes}, \code{rational\_converse} and \code{rational\_region}, including the two relative interiors. The real-base converse is \code{box\_converse}. The declaration \code{floor\_finite\_sharp} includes the obstruction at every stage. The theorems \code{rational\_limit} and \code{rational\_discrepancy} give the polynomial exponents and both box errors. The latter uses the finite Fourier grid in \code{smoothing}. For Theorem~\ref{vary}, \code{Varying.last\_box} and \code{Varying.last\_gap} give the finite bounds on the scale $X_n$. The limit assertion is in \code{Varying.all\_estimates}.
+The theorem \code{finite\_estimates} combines the bounds. The formal proof rounds costs on a fixed grid in place of taking limits of logarithms. The file \code{adelic/Paper.lean} gives \code{rational\_boxes}, \code{rational\_converse} and \code{rational\_region}, including the two relative interiors. The real-base converse, including the fixed enlargement at equality, is \code{box\_converse}. The declaration \code{floor\_finite\_sharp} includes the obstruction at every stage. The theorems \code{rational\_limit} and \code{rational\_discrepancy} give the polynomial exponents and both box errors. The latter uses the finite Fourier grid in \code{smoothing}. For Theorem~\ref{vary}, \code{Varying.last\_box} and \code{Varying.last\_gap} give the finite bounds on the scale $X_n$. The limit assertion is in \code{Varying.all\_estimates}.
 
 \paragraph{Acknowledgements and use of AI.}
 The research notes supplied for this project contained the coefficient condition for floors and the differential argument. OpenAI Codex was used to develop and check the arguments, extend them to perturbations, compare cited results, revise the English text and write and run the Lean proofs. A comment from Gemini prompted the clarification about the common finite-place basis in Section~\ref{arithmetic}. The computational checks do not imply independent human review.
@@ -534,7 +537,7 @@ The research notes supplied for this project contained the coefficient condition
 Y.~F. Bilu, \emph{The many faces of the Subspace Theorem}, Ast\'erisque \textbf{317} (2008), Exp.~967, 1--38. Theorem numbering follows \href{https://arxiv.org/pdf/0907.2098v1}{arXiv:0907.2098v1}, pp.~4--5.
 \bibitem{CH}
 P.~Corvaja and J.~Han\v{c}l, \emph{A transcendence criterion for infinite products}, Rend. Lincei Mat. Appl. \textbf{18} (2007), 295--303.
-\href{https://ems.press/journals/rlm/articles/1415}{EMS Press}.
+\href{https://doi.org/10.4171/RLM/496}{doi:10.4171/RLM/496}.
 \bibitem{KM}
 D.~Y. Kleinbock and G.~A. Margulis, \emph{Flows on homogeneous spaces and Diophantine approximation on manifolds}, Ann. of Math. (2) \textbf{148} (1998), 339--360.
 \href{https://arxiv.org/pdf/math/9810036v1}{arXiv:math/9810036v1}, pp.~2--3.
