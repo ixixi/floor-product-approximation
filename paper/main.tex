@@ -23,7 +23,7 @@ pdftitle={Multiplicative Diophantine approximation for products of integer parts
 \newcommand{\cM}{\mathcal M}
 \newcommand{\htp}{\mathcal H}
 \newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\repo}{https://github.com/ixixi/floor-product-approximation}
+\newcommand{\repo}{https://github.com/ixixi/floor-product-approximation/tree/302aa9ee3aae1762b8baeeab97d9b6edb43e0a42}
 \title{\bfseries Multiplicative Diophantine approximation for products of integer parts of rational powers}
 \author{YURI ODAGIRI}
 \date{Preprint \enspace$\cdot$\enspace 23 December 2026}
@@ -32,7 +32,7 @@ pdftitle={Multiplicative Diophantine approximation for products of integer parts
 \vspace{-1.5em}
 \begin{abstract}
 Let $A>1$ be a nonintegral rational number, $P_j=\fl{A^{3^j}}$ and $\theta_j=P_j/(P_1\cdots P_{j-1})^2$. For fixed distinct integers $e_i$ we study nonzero integer vectors $x$ with $|x_i|\le P_j^{\mu_i}$. Put $H=\max_i|x_i|$ and $B=\prod_i\max(1,|x_i|)$. We determine, relative to the nonnegative orthant, the interior of the region of exponents $\mu_i$ for which
-$(B/H)|\sum_i x_i\theta_j^{e_i}|\ge P_j^{-o(1)}$ uniformly in $x$. Outside its closure there are exact relations. At the limit $\theta$ we obtain a multiplicative lower bound implying $w_d(\theta)=d$ for every $d\ge1$. Rotations by distinct nonzero integral powers of $\theta$ have absolute counting error $O_\eta(N^\eta)$ in boxes for every $\eta>0$. The results extend to positive integers $T_j$ in place of $P_j$ whenever $\log(1+|T_j-A^{3^j}|)=o(3^j)$.
+$(B/H)|\sum_i x_i\theta_j^{e_i}|\ge P_j^{-o(1)}$ uniformly in $x$. The same region is the interior for eventual absence of exact relations. For floors the critical common bound $P_j^k$, where $k$ is the minimum gap between exponents, admits an exact relation at every stage. At the limit $\theta$ we obtain a multiplicative lower bound implying $w_d(\theta)=d$ for every $d\ge1$. Rotations by distinct nonzero integral powers of $\theta$ have absolute counting error $O_\eta(N^\eta)$ in boxes for every $\eta>0$. The strict inequalities and the limit results persist for positive integers $T_j$ with $\log(1+|T_j-A^{3^j}|)=o(3^j)$. We also obtain finite and limiting bounds for products whose exponents vary with the stage and may change order.
 \end{abstract}
 
 \section{The finite and infinite problems}
@@ -64,7 +64,9 @@ Since $\theta_j$ is rational, exact relations limit the size of any coefficient 
 \[
  N_j^{2k}\theta_j^{e_\ell}-p^k\theta_j^{e_i}=0.
 \]
-Both coefficients have size comparable to $p^k$ by Lemma~\ref{tail}. For floors, even the common bound $p^k$ admits this relation for large $j$, since $\theta_j\to\theta\ge A^3>1$. The next theorem describes how enlarging some coefficient bounds affects the others.
+Both coefficients have size comparable to $p^k$ by Lemma~\ref{tail}. For floors the common bound $p^k$ admits this relation at \emph{every} stage.
+Indeed $P_{j+1}\ge P_j^3$, so $N_1^2=1\le P_1$ and
+$N_{j+1}^2=N_j^2 P_j^2\le P_j^3\le P_{j+1}$. The next theorem describes how enlarging some coefficient bounds affects the others.
 
 \begin{theorem}\label{main}
 Fix $\mu_i\ge0$. Suppose
@@ -75,10 +77,10 @@ For every $\eta>0$, at all sufficiently large stages, simultaneously for every n
 \begin{equation}\label{finite}
  W_x(\theta_j)\ge p^{-\eta}.
 \end{equation}
-In particular, for every fixed $\epsilon,\eta>0$, \eqref{finite} holds throughout $1\le H\le p^{k-\epsilon}$. If any inequality in \eqref{region} is strictly reversed, for every sufficiently large $j$ there is a nonzero vector in the box with $F_x(\theta_j)=0$. At equality for some $J$, a fixed common enlargement of the sides suffices for such a relation.
+In particular, for every fixed $\epsilon,\eta>0$, \eqref{finite} holds throughout $1\le H\le p^{k-\epsilon}$. If an inequality in \eqref{region} is strictly reversed for $J$, for every sufficiently large $j$ there is a nonzero vector supported on $J$ in the box with $F_x(\theta_j)=0$. At equality for some $J$, a fixed common enlargement of the sides suffices for such a relation on $J$. Both converse statements hold for every real $A>1$ under \eqref{small}.
 \end{theorem}
 
-The region \eqref{region} is open relative to the nonnegative orthant. Its closure is given by the weak inequalities. Indeed, if $\mu$ satisfies them, then $(1-\delta)\mu$ satisfies the strict inequalities for $0<\delta<1$. If equality holds for some $J$, then $(1+\delta)\mu$ violates that inequality since $d_J>0$. Thus no such boundary point is interior to the set of exponents for which \eqref{finite} holds for every $\eta>0$. The common bound follows on taking $\mu_i=\max(0,k-\epsilon)$, since $d_J\ge (|J|-1)k$.
+The region \eqref{region} is open relative to the nonnegative orthant. Its closure is given by the weak inequalities. Indeed, if $\mu$ satisfies them, then $(1-\delta)\mu$ satisfies the strict inequalities for $0<\delta<1$. If equality holds for some $J$, then $(1+\delta)\mu$ violates that inequality since $d_J>0$. Consequently \eqref{region} describes two relative interiors. One is that of the exponents for which \eqref{finite} holds for every $\eta>0$. The other is that of the exponents for which the box eventually contains no nonzero exact relation. Indeed the first property implies the second, and every neighbourhood of a boundary point contains boxes with exact relations at all sufficiently large stages. The common bound follows on taking $\mu_i=\max(0,k-\epsilon)$, since $d_J\ge (|J|-1)k$.
 
 Only consecutive blocks in exponent order need checking. Filling the gaps in $J$ preserves $d_J$ and can only increase $\Lin_J$. For example, the exponents $(0,1,8)$ allow $(0.9,6.9,6.9)$ because $0.9<1$, $6.9<7$ and $0.9+6.9<8$.
 
@@ -115,7 +117,7 @@ For almost every $t>0$ the first inequality in \eqref{infinite} with $t$ in plac
 For comparison, Wachs \cite[Theorem~1.1]{Wachs} gives $w_d(\xi)\le C d$, with $C$ independent of $d$, for finite transcendental values of Mahler functions at nonzero algebraic points inside the unit disk. The height convention agrees with ours. We use no functional equation for the product.
 
 \paragraph{Proof strategy.}
-Split $\theta_j$ into a rational factor from the initial product and a Laurent monomial in the last $L$ normalized factors. The logarithmic cost of clearing the initial denominators is small compared with $\log p$ when $L$ is large. On this fixed block the Subspace Theorem forces a lower bound for the order of certain minors relative to their degree. Differentiation gives an upper bound. The key is that factors from earlier variables recover almost all the order lost by differentiating a later variable.
+Split $\theta_j$ into a rational factor from the initial product and a Laurent monomial in the last $L$ normalized factors. The logarithmic cost of clearing the initial denominators is small compared with $\log p$ when $L$ is large. On this fixed block the Subspace Theorem forces a lower bound for the order of certain minors relative to their degree. Differentiation gives an upper bound. Factors from earlier variables recover almost all the order lost by differentiating a later variable. The argument distinguishes the last column of exponents, which controls the coefficient region, from all earlier columns, which need only separate each pair by at least two. This gives a further result for products with varying exponents in Theorem~\ref{vary}.
 
 \section{Products and passage to the limit}\label{analytic}
 
@@ -212,29 +214,35 @@ After the subsequence selection for $(y,z)$ let $\cM$ consist of the $g\in R_0^h
 
 By Lemma~\ref{generic}, $\cM=(K\cM)\cap R_0^h$, since one can cancel a fixed nonzero polynomial after evaluation. In particular $r=0$ would force $z=0$ eventually. We first record two facts for the proof.
 
-\begin{lemma}\label{gcd}
-Let $E\subseteq K^h$ have dimension $s$ and primitive minors $g$. Fix ordered columns $I=(i_1,\ldots,i_s)$ with $g_I\ne0$. For $E\cap R_0^h$ let $\mathfrak a_j$ be the ideal of possible entries in column $i_j$ when the previous selected columns vanish. If $G_j$ is the gcd of this ideal, then $\prod_jG_j$ equals $g_I$ up to a rational unit.
+\begin{lemma}[Successive pivot ideals]\label{gcd}
+Let $f$ be the primitive array of $V$. Order the columns outside a nonzero minor as $I=(i_1,\dots,i_s)$, where $s=h-r$ and $f_{I^c}\ne0$. Among polynomial rows annihilating $V$ and zero in columns $i_1,\ldots,i_{j-1}$, let $G_j$ be the gcd of the entries in column $i_j$. Then $\prod_j G_j$ equals $f_{I^c}$ up to a rational unit.
 \end{lemma}
 \begin{proof}
-Projection to $I$ is injective. At any irreducible polynomial $\pi$, localize at $(\pi)$. The localized module consists of all vectors in $E$ integral there, by clearing denominators away from $\pi$. Normalize a basis on a minor which is a unit there. All its entries are integral by the minor ratios and the pivot entries recover the coefficients of every integral vector. The projected determinant thus has valuation $v_\pi(g_I)$. Over this discrete valuation ring, successively pivot on an entry of least valuation in each remaining column and eliminate below it. The diagonal entries generate the localized ideals, since the previous columns vanish precisely on the span of the remaining rows. Taking valuations gives the formula at every $\pi$.
+Let $D_j$ be the gcd of the minors in $f$ avoiding $i_1,\dots,i_j$. Thus $D_0=1$, $D_s=f_{I^c}$ up to units, and $D_{j-1}\mid D_j$. For any permitted row $g$ and any ordered minor $f_A$ avoiding the first $j-1$ columns of $I$,
+\[
+                 D_j\mid g_{i_j}f_A.
+\]
+Indeed, if $i_j$ occurs in $A$, expand the annihilating relation in that column. Each other term is an entry of $g$ times a minor in which this column has been replaced. It either vanishes or uses a minor avoiding all $j$ columns. Taking the gcd over $A$ shows that $D_j/D_{j-1}$ divides every possible entry.
+
+Conversely, for $A$ avoiding all $j$ columns the cofactor relation on $A\cup\{i_j\}$ has entry $\pm f_A$ at $i_j$ and vanishes in all earlier selected columns. Each coefficient is divisible by $D_{j-1}$. Dividing gives polynomial rows whose entries at $i_j$ have gcd $D_j/D_{j-1}$. This proves the formula by telescoping.
 \end{proof}
 
 Let $R_{\le t}$ consist of polynomials with $D\le t$, $B_t=\dim_\Q R_{\le t}$, with $B_t=0$ for $t<0$. For integral $t\ge0$, $B_t\asymp(t+1)^L$ by bounding the simplex by boxes, and $B_t-B_{t-1}=O((t+1)^{L-1})$ by fixing all but the weight-one variable. For fixed integers $a\ge0$,
 \begin{equation}\label{shift}
  \sum_{t=0}^N(B_t-B_{t-a})=a B_N+O((N+1)^{L-1}).
 \end{equation}
-For coprime nonzero polynomials $u,v$ of weighted degrees $a,b'$,
-\begin{align}
- \dim(uR_{\le t-a}+vR_{\le t-b'})
- &=B_{t-a}+B_{t-b'}-B_{t-a-b'}\nonumber\\
- &=B_t-O((t+1)^{L-2}).\label{two}
-\end{align}
-Indeed the intersection consists of multiples of $uv$. To see the error, multiply the generating series $1/((1-z)\prod_\nu(1-z^{d_\nu}))$ by $(1-z^a)(1-z^{b'})$. All poles have order at most $L-1$, at $1$ by cancellation and elsewhere since $d_0=1$. Partial fractions give the bound. A constant generator gives zero error.
+We also need a dimension estimate for a finite family of nonzero polynomials $u_i$ of gcd one. Writing $a_i=D(u_i)$, we have
+\begin{equation}\label{two}
+ \dim\sum_i u_i R_{\le t-a_i}\ \ge\ B_t-O((t+1)^{L-2}).
+\end{equation}
+For a general gcd $g$ replace $B_t$ by $B_{t-D(g)}$. This follows by induction, with equality for one generator. When adjoining $u$ to a family of gcd $g$, the intersection with the new summand consists of multiples of $\operatorname{lcm}(g,u)$ and hence has dimension at most $B_{t-D(\operatorname{lcm}(g,u))}$. Put $d=D(\gcd(g,u))$, $a=D(g)-d$, $b'=D(u)-d$, $v=t-d$. The additional loss is at most
+\[
+ B_v-B_{v-a}-B_{v-b'}+B_{v-a-b'}\le ab'(t+1)^{L-2}.
+\]
+Indeed, subtracting $b'$ from the weight-one exponent cancels all monomials in the shell $v-a<\wt{\gamma}\le v$ with $\gamma_0\ge b'$. For the rest, fix $\gamma_0$, the total weight and all exponents except $\gamma_0,\gamma_1$. These determine $\gamma_1$. This proves \eqref{two} without choosing coprime pairs.
 
 \begin{proof}[Proof of Proposition~\ref{lower}]
-Replace the Laurent ratios in $\mathcal T$ by Taylor polynomials at $\mathbf1$ through sufficiently high fixed weight, retaining the diagonal $1$. Denote the resulting polynomial matrix by $T$ within this proof. It has polynomial inverse and determinant $1$. The discarded rational functions have arbitrarily high $\rho$ and denominators nonzero at $\mathbf1$. By \eqref{places} their evaluated errors are bounded by $\exp(-uM+o(M))$ with $u$ arbitrarily large. Choose $u$ after fixing the height bound for $z$, $f$ and the costs. Then \eqref{bounds} holds for $T$, and $m_c(f)$ is unchanged, since the differences of the transformed minors have order above every threshold $m_c(f)-\sum_{i\in I}c_i$.
-
-Choose an integer $N_0$ exceeding all $c_i$ and a bound for $M^{-1}\log\max_i|z_i|$ on a tail. Set $b_i=N_0-c_i$ and $s=h-r$. For a large fixed integer $N$, work in
+Take an integer $N_0$ above all $c_i$ and above $M^{-1}\log\max_i|z_i|$ on a tail. Set $b_i=N_0-c_i$ and $s=h-r$. For a large fixed integer $N$, work in
 \[
  R_{\le N}^h/\cM_N,\qquad
  \cM_N=\cM\cap R_{\le N}^h,\qquad
@@ -242,62 +250,58 @@ Choose an integer $N_0$ exceeding all $c_i$ and a bound for $M^{-1}\log\max_i|z_
 \]
 The upper bound follows from injective projection to $s$ columns. For the lower bound take polynomial multiples of $s$ fixed independent relations with degrees of the multipliers at most $N-O(1)$. Evaluate any fixed quotient basis by $g\mapsto g(y)\cdot z$. These are $S$-integers after fixed scaling, of logarithmic height $O_N(M)$. The selection for $(y,z)$ rules out fixed rational relations on infinite subsequences. Every other fixed quotient basis gives an admissible system in \eqref{st}.
 
-At each place we give a basis of $R_{\le N}^h$ and delete $b(N)$ positions. The columns of the coefficient matrix of a basis of $\cM_N$ at the deleted positions must be independent. Then the retained positions form a quotient basis, by elimination. Select independent columns greedily in the orders indicated below. Ties are resolved once for each $N$. If $s=0$, all deletion sums are empty.
+At each finite place take the same quotient basis, selecting independent classes of $Y^\gamma\mathbf e_i$ in increasing order of weight $\wt{\gamma}$. At infinity we will select from another spanning family, in decreasing order of its assigned weights. All ties are resolved once for each $N$. Let $R_f(t)$ be the rank of the finite family through weight $t$, and $R_\infty(t)$ the codimension of the span of the real family of weight strictly greater than $t$. These are exactly the numbers of selected basis elements of weight at most $t$ in the two systems.
 
 \emph{Finite places.}
-Use $Y^\gamma\mathbf e_i$ with weight $\wt{\gamma}$ at every $q\mid ab$, deleting in decreasing order of weight. The number of deleted positions of weight at most $t\le N$ is $L_f(t)=\dim\cM_t$, since projection onto the higher positions has kernel $\cM_t$. The primitive minors of $K\cM$ are the complementary minors of $V$ up to signs and a common rational unit, by expansion of the exterior pairing. Choose a complementary minor of degree $D(f)$ in Lemma~\ref{gcd}. Successively restricting earlier projected columns to zero, the next entry must be divisible by its $G_j$. Thus
+The common choice of basis is useful even though each $q\mid b$ has a negative coefficient in \eqref{places}. Summing first over all $q\mid ab$ gives
+$\sum_{q\mid ab}v_q(a/b)\log q=\log A>0$,
+so each retained position contributes at most $\wt{\gamma}M$. This differs from the two extremal bases in Lemma~\ref{generic}.
+
+In Lemma~\ref{gcd} choose $I^c$ of degree $D(f)$. A row of $\cM_t$ vanishing in all selected columns is zero, since the remaining columns form a basis. Successively setting selected entries to zero gives quotient spaces of dimension at most $B_{t-a_j}$, where $a_j=D(G_j)$. Hence for $0\le t\le N$,
 \begin{equation}\label{finrank}
- L_f(t)\le\sum_{j=1}^s B_{t-a_j},\qquad a_j=D(G_j),\qquad \sum_j a_j=D(f).
+ R_f(t)=hB_t-\dim\cM_t\ge hB_t-\sum_{j=1}^s B_{t-a_j},
+ \qquad \sum_j a_j=D(f).
 \end{equation}
 
 \emph{Real place.}
-Write $\tau$ for the first row of $T$ and $C_0=\max_i D(\tau_i)$. Start with $X^\gamma\mathbf e_i$. For $i=1$ and $\wt{\gamma}\le N-C_0$ replace $\mathbf e_1$ by $\tau$. This is triangular since $\tau_1=1$. Assign weight $\wt{\gamma}+b_i$ except on the unchanged first positions at the top, where the weight is just $\wt{\gamma}$. At weight $w$ the log absolute value is at most $(N_0-w)M+o(M)$ by \eqref{places} and \eqref{bounds}. Delete in increasing order. Now $L_\infty(t)$, the number deleted through weight $t$, is the rank of projection of the relations onto these low positions.
+Multiply the first row of $\mathcal T$ by a monomial $Y^\beta$ clearing all negative powers. Denote the polynomial matrix by $T^*$, with first row $\tau$, and put $C_0=\max_i D(\tau_i)$. In addition to $X^\gamma\mathbf e_i$ for $\wt{\gamma}\le N$, use $X^\gamma\tau$ for $\wt{\gamma}\le N-C_0$. Assign $X^\gamma\tau$ and $X^\gamma\mathbf e_i$ for $i>1$ weight $\wt{\gamma}+b_i$, with $i=1$ for $\tau$. Give $X^\gamma\mathbf e_1$ weight $\wt{\gamma}$. At weight $w$ the log absolute value is at most $(N_0-w)M+o(M)$ by \eqref{places} and \eqref{bounds}, since $y^\beta\to1$.
 
-On the full polynomial module the change of coordinates sends $g$ to $gT^{-1}$. Since $(gT^{-1})(Tu)=gu$, the transformed relation space annihilates $TV$. Its integral rows form $\cM T^{-1}$, because $T$ and $T^{-1}$ are polynomial matrices. For the same reason the induced maps on minors preserve primitivity. Thus the primitive minors $g_I^*$ of the transformed relations agree with $(Tf)_{I^c}$ up to signs and a common rational unit. Using $\sum_{i\in I}b_i=\sum_i b_i-rN_0+\sum_{i\in I^c}c_i$ gives
+For $0\le t\le N-C_1$, with $C_1$ a sufficiently large fixed constant, the quotient of $R_{\le N}^h/\cM_N$ by the span of the real positions of weight greater than $t$ is spanned by the rows of $T^*$ times $X^\gamma$ with $\wt{\gamma}+b_i\le t$. Indeed $\tau_1=Y^\beta=1+\text{terms of positive weight in }X$. Express $X^\gamma\mathbf e_1$ using $X^\gamma\tau$, the other coordinate rows and terms in the first coordinate of strictly higher weight. Descending induction from weight $t$ gives the claim if $C_1\ge C_0$.
+
+Choose $I^c$ attaining $m_c(f)$. Apply Lemma~\ref{gcd} to $T^*V$ with complementary columns $I$, and write $G'_j$ for the resulting gcds. Clearing the row preserves the order of each nonzero minor. Dividing out a polynomial common factor can only decrease this order. Thus, for $a'_j=\rho(G'_j)+b_{i_j}$,
 \begin{equation}\label{complement}
- \min_{|I|=s}\left(\rho(g_I^*)+\sum_{i\in I} b_i\right)
-   =\sum_i b_i-rN_0+m_c(f).
+ \sum_j a'_j\le \rho((\mathcal T f)_{I^c})+\sum_{i\in I} b_i
+          =\sum_i b_i-rN_0+m_c(f).
 \end{equation}
-Choose a minimizing $I$ and use Lemma~\ref{gcd} for these columns, now with gcds $G'_j$. Write $a'_j=\rho(G'_j)+b_{i_j}$, so $\sum_j a'_j$ equals \eqref{complement}.
-
-For a fixed $C_1$ sufficiently large and $0\le t\le N-C_1$ we claim
+We claim that
 \begin{equation}\label{realrank}
- L_\infty(t)\ge\sum_{j=1}^s B_{t-a'_j}-O((t+1)^{L-2}).
+ R_\infty(t)\le\sum_i B_{t-b_i}-\sum_{j=1}^s B_{t-a'_j}+O((t+1)^{L-2}).
 \end{equation}
-In the $j$th ideal choose entries $G'_ju,G'_jv$ with $u,v$ coprime. After choosing a nonzero $u$, avoid its finitely many irreducible factors by a rational linear combination of quotients, possible since the quotients have gcd one and $\Q$ is infinite. Fix lifts to relations with earlier selected entries zero.
-
-Put $m=t-a'_j$ and omit the column if $m<0$. Multiply the lifts by polynomials as in \eqref{two}, with $t$ there replaced by $m$. The possible entries include $G'_j$ times a space of dimension at least $B_m-O((m+1)^{L-2})$ in $R_{\le m}$. Projection through weight $t$ is injective on these entries, since every nonzero $w$ in that space satisfies
+The first sum counts the low positions just exhibited. To count relations among them, fix $j$ and polynomial rows $g$ annihilating $T^*V$, vanishing at the preceding selected columns, with entries $G'_j u_i$ at $i_j$ where the $u_i$ have gcd one. A finite family suffices by the cofactor construction. For $m=t-a'_j\ge0$, multiply these rows by polynomials as in \eqref{two}. The entries at $i_j$ contain $G'_j$ times a space of dimension at least $B_m-O((m+1)^{L-2})$ in $R_{\le m}$. Truncation to the low positions is injective on these entries, since for every nonzero $w$ in that space
 \[
  \rho(G'_jw)+b_{i_j}\le \rho(G'_j)+m+b_{i_j}=t.
 \]
-Lift a basis for each such space. The projected vectors are independent by examining the earliest selected column involved in a putative relation.
-
-After undoing the change of basis, the degrees of these lifts are at most $t+C_2$ for a fixed $C_2$, since the original lifts and $T$ are fixed. Take $C_1\ge C_2+C_0$. Then the original relations belong to $\cM_N$ and their first entries have degree at most $N-C_0$. Their finite expansions therefore agree with the full module computation, proving \eqref{realrank}.
+Every resulting row $g$ yields a relation $gT^*\in\cM_N$. Indeed $gT^*$ annihilates $V$, and all entries of $g$ have degree at most $t+O(1)$, so increasing $C_1$ ensures that they fit the cutoff $N-C_0$. The low parts of these relations vanish modulo the high positions. Choose lifts of a basis in each selected column. Independence follows by inspecting the first selected column occurring in any proposed dependence. This proves \eqref{realrank}.
 
 \emph{Comparison.}
-Let $E_f,E_\infty$ be the sums of weights deleted in the two systems. Since the numbers of deletions agree,
+Let $E_f,E_\infty$ denote the total weights of the two selected bases. Since they have the same cardinality $m_N=hB_N-b(N)$,
 \begin{align*}
- E_f-E_\infty
- &=\sum_{t=0}^{N+\max b_i}(L_\infty(t)-L_f(t))\\
- &\ge\left(D(f)-\sum_i b_i+rN_0-m_c(f)\right)B_N-O((N+1)^{L-1}).
+ E_\infty-E_f
+ &=\sum_{t=0}^{N+\max b_i}\bigl(R_f(t)-R_\infty(t)\bigr)\\
+ &\ge \left(\sum_j a_j+\sum_i b_i-\sum_j a'_j\right)B_N-O((N+1)^{L-1})\\
+ &\ge \bigl(D(f)+rN_0-m_c(f)\bigr)B_N-O((N+1)^{L-1}).
 \end{align*}
-Here we used \eqref{shift}, \eqref{finrank} and \eqref{realrank}. On the last bounded number of levels both counts are $sB_N+O((N+1)^{L-1})$ by monotonicity, the estimates at $N-C_1$ and the common upper bound $b(N)$. Before deletion the real total weight exceeds the finite total by
-\[
- b_1 B_{N-C_0}+\sum_{i>1}b_i B_N
- =\Big(\sum_i b_i\Big) B_N+O((N+1)^{L-1}).
-\]
-In \eqref{places} the finite bounds sum over $q\mid ab$ to $\wt{\gamma} M$. Applying \eqref{st} with $N$ fixed and letting $M\to\infty$ therefore gives
-\[
- 0\le (hB_N-b(N))N_0-\Big(\sum_i b_i\Big) B_N-E_f+E_\infty+O((N+1)^{L-1}).
-\]
-Divide by $B_N$ and let $N\to\infty$. This gives $0\le m_c(f)-D(f)$.
+The first inequality uses \eqref{shift}, \eqref{finrank} and \eqref{realrank}. On the last bounded number of levels $R_f(t)\ge rB_N-O((N+1)^{L-1})$ by monotonicity, and $R_\infty(t)\le m_N=rB_N+O((N+1)^{L-1})$. The second inequality uses \eqref{complement}. With $N$ fixed, \eqref{st} gives $0\le m_N N_0+E_f-E_\infty$ on letting $M\to\infty$. Divide by $B_N$ and let $N\to\infty$ to obtain $0\le m_c(f)-D(f)$.
 \end{proof}
 
 \section{A differential bound for the minors}\label{geometry}
-Specialize to
+The differential argument works for every $L\ge1$, including a single variable. We prove the bound for Laurent monomials
 \[
- Z=Y_{L-1}\prod_{\nu<L-1}Y_\nu^{-2},\qquad v_i=Z^{e_i}
-       =\prod_{\nu<L}Y_\nu^{a_{i\nu}}.
+ v_i=\prod_{\nu<L}Y_\nu^{a_{i\nu}},\qquad e_i=a_{i,L-1}.
+\]
+Assume that $|a_{i\nu}-a_{t\nu}|\ge2$ for $i\ne t$ and $\nu<L-1$. The ordering may change from column to column. The last column is unrestricted and determines the spreads $d_J$ in the hypothesis below. For Theorem~\ref{main} we use
+\[
+ Z=Y_{L-1}\prod_{\nu<L-1}Y_\nu^{-2},\qquad v_i=Z^{e_i}.
 \]
 For real costs $c_1\le0$, $c_i\ge0$ for $i>1$, put $b_i^*=c_i$ for $i>1$ and take $b_1^*>\max_{i>1}c_i$.
 
@@ -311,11 +315,11 @@ Suppose $\sum_i c_i\le0$ and $\Lin_J(b^*)\le Qd_J$ for every $|J|\ge2$. Then eve
 \begin{proof}
 Write $\partial_\nu=Y_\nu\partial/\partial Y_\nu$ and
 $\nabla_\nu=\partial_\nu+\operatorname{diag}(a_{1\nu},\ldots,a_{h\nu})$.
-Here and below $\mathcal T$ is the exact Laurent transformation. The Taylor approximation was local to the proof of Proposition~\ref{lower}. We have $\nabla_\nu\mathcal T=\mathcal T\nabla_\nu$ since
+We have $\nabla_\nu\mathcal T=\mathcal T\nabla_\nu$ since
 $\partial_\nu(v_i/v_1)=(a_{i\nu}-a_{1\nu})v_i/v_1$.
 
 \emph{Invariant spaces.}
-If every $\nabla_\nu$ preserves $V$, then $W=\operatorname{diag}(v_i)V$ is stable under all $\partial_\nu$. Normalize a row basis of $W$ on pivot columns. Its derivatives belong to $W$ and vanish on those columns, so are zero. Thus the normalized matrix is constant over $\Q$. The nonzero minors for $V$ are proportional, with a common factor, to constants times $Z^{-\sum_{i\in I}e_i}$. Clearing monomials and taking out the gcd gives monomial primitive minors.
+If every $\nabla_\nu$ preserves $V$, then $W=\operatorname{diag}(v_i)V$ is stable under all $\partial_\nu$. Normalize a row basis of $W$ on pivot columns. Its derivatives belong to $W$ and vanish on those columns, so are zero. Thus the normalized matrix is constant over $\Q$. The nonzero minors for $V$ are proportional, with a common factor, to constants times $\prod_{i\in I}v_i^{-1}$. Clearing monomials and taking out the gcd gives monomial primitive minors.
 
 If $W$ is not contained in the hyperplane of coordinate sum zero, the transformed space at $\mathbf1$ has a nonzero minor using column $1$. Indeed the diagonal monomials are units there and the first transformed coordinate is the coordinate sum. This minor has order zero and cost at most $\sum_i c_i\le0$. Thus $\D_c(V)\le0$.
 
@@ -357,13 +361,13 @@ At each irreducible $\pi$ choose a unit minor. The corresponding normalized entr
  D(C)+D(f_-)+D(f_+)\le2D(f).
 \end{equation}
 
-For each $j<\nu$ normalize at a minor which is a unit at $Y_j$. In a row $u$ with pivot $i$, invariance gives $\nabla_j u=a_{ij}u$ by comparing pivot entries. Each nonzero nonpivot entry $u_t$ is $Y_j^{a_{ij}-a_{tj}}$ times a rational function independent of $Y_j$, by differentiating the quotient. Regularity at $Y_j=0$ makes the exponent nonnegative. Since $j<L-1$ and $a_{ij}=-2e_i$, it is at least $2$.
+For each $j<\nu$ normalize at a minor which is a unit at $Y_j$. In a row $u$ with pivot $i$, invariance gives $\nabla_j u=a_{ij}u$ by comparing pivot entries. Each nonzero nonpivot entry $u_t$ is $Y_j^{a_{ij}-a_{tj}}$ times a rational function independent of $Y_j$, by differentiating the quotient. Regularity at $Y_j=0$ makes the exponent nonnegative. Since $j<\nu\le L-1$, the separation hypothesis makes it at least $2$.
 
 Subtract $a_{i\nu}u$ from the differentiated right row using the corresponding lower row. Pivot entries disappear and $\partial_\nu$ preserves divisibility by $Y_j^2$ since $\nu\ne j$. Every nonzero determinant term in $G$ uses $r+\ell$ right columns. The lower $r$ rows use $r$ of them, leaving exactly $\ell$ entries from the differentiated rows. Hence $Y_j^{2\ell}$ divides every component after restoring the unit pivot factor. Primitivity in \eqref{wedge} gives $Y_j^{2\ell}\mid C$. These factors have order zero at $\mathbf1$, and the remaining polynomial has degree at least its order. Thus
 \begin{equation}\label{recovery}
  D(C)-\rho(C)\ge 2\ell\sum_{j<\nu}3^j=\ell(q-1).
 \end{equation}
-This is where the coefficient $-2$ on the earlier variables is used. The last variable needs no such spacing.
+This is the only use of separation in earlier columns. For powers of $Z$ it comes from the coefficient $-2$.
 
 Transform both copies by $\mathcal T$, which commutes with $\nabla$, and write $\widetilde G$ for the result. Normalize on columns $I$ attaining $m_c(f)$ in \eqref{delta}. In the row with pivot $i$ an entry in column $t$ has order at least $c_i-c_t$ by exchanging columns in the minimizing minor. Since $\partial_\nu=(1+X_\nu)\partial/\partial X_\nu$, differentiation lowers order by at most $q$ on polynomials. The quotient rule gives the same bound on $K$, even if a pivot denominator vanishes at $\mathbf1$.
 
@@ -418,37 +422,41 @@ Fix this $L$ before making the selection for $(y,z)$ and before choosing any quo
 \end{proof}
 
 \subsection{Products with varying exponents}
-The same argument gives a version in which the limit coordinates need not be powers of one number.
+The preceding proof does not require the limit coordinates to be powers of a single number. In fact, the sufficient coefficient inequalities at a finite stage can be read off from the exponents at that stage alone.
 
-\begin{corollary}\label{vary}
-Let $a_{ij}$ be uniformly bounded integers with $a_{i+1,j}-a_{ij}\ge2$ for all sufficiently large $j$ and $1\le i<h$. Put $\xi_i=\prod_{j\ge1}U_j^{a_{ij}}$. For every $\epsilon>0$, eventually in $H$,
+\begin{theorem}\label{vary}
+Let $a_{ij}$ be uniformly bounded integers, $1\le i\le h$, such that for all sufficiently large $j$,
 \[
-             (B/H)\left|\sum_i x_i\xi_i\right|\ge H^{-\epsilon}.
+       |a_{ij}-a_{\ell j}|\ge2\qquad(i\ne\ell).
 \]
-\end{corollary}
+Put $\xi_{i,n}=\prod_{j=1}^n U_j^{a_{ij}}$ and $\xi_i=\prod_{j\ge1}U_j^{a_{ij}}$. Fix $\mu_i\ge0$ and $\eta>0$. At every sufficiently large $n$ for which
+\[
+ \Lin_J(\mu)<\max_{i\in J}a_{in}-\min_{i\in J}a_{in}
+                  \qquad (|J|\ge2),
+\]
+we have, simultaneously for all $0\ne x\in\Z^h$ with $|x_i|\le X_n^{\mu_i}$,
+\begin{equation}\label{varfinite}
+ \frac BH\left|\sum_i x_i\xi_{i,n}\right|\ge X_n^{-\eta}.
+\end{equation}
+In particular, put $k_n=\min_{i\ne\ell}|a_{in}-a_{\ell n}|$. For every $\epsilon>0$, \eqref{varfinite} holds throughout $1\le H\le X_n^{k_n-\epsilon}$ at all sufficiently large stages. For every $\epsilon>0$ and all sufficiently large $H$,
+\[
+             \frac BH\left|\sum_i x_i\xi_i\right|\ge H^{-\epsilon}.
+\]
+\end{theorem}
 \begin{proof}
-All products converge to positive values by Lemma~\ref{tail}. Suppose the conclusion fails along a sequence with $H\to\infty$. As before fix the support, put a largest coefficient first and keep the notation $h\ge2$. For a small fixed $\tau>0$ take the first $n$ with $M=3^n\log A\ge\tau\log H$. After extraction let $\lambda_i=\lim\log|x_i|/M$, so
-$1/(3\tau)\le\lambda_1=\max_i\lambda_i\le1/\tau$.
-For the products up to $n-1$, a common denominator and the corresponding integer numerators are at most $\exp(CM)$ with $C$ independent of $\tau$ and $L$. Indeed each factor and its reciprocal have numerator and denominator of logarithm $O(3^j)$, and the exponents are bounded.
+Lemma~\ref{tail} gives convergence to positive limits since the exponents are bounded. Suppose \eqref{varfinite} fails infinitely often. As in the proof of Theorem~\ref{main}, pass to a fixed support of size at least two with $|x_1|=H$. Pass also to a fixed final column $e_i=a_{in}$, which is possible by boundedness. With $X_n$ replacing $p$, take the limits $\lambda_i$ as before. The assumed loss is now $X_n^{-\eta}$.
 
-For fixed $L$ pass to a subsequence on which the exponent array on the block is constant. Take $v_i=\prod_{\nu<L}Y_\nu^{a_{i,n+\nu}}$. Form $z_i$ by multiplying $x_i$ by the corresponding cleared initial product. By \eqref{small}, the supremum of $3^{-j}\log(1+|T_j-X_j|)$ over $j\ge n+L$ tends to zero. Summing the resulting bounds on $|\log U_j|$ as in Lemma~\ref{tail} gives
+Fix $L$ and start the block at $m=n-L+1$, so $M=\log X_m$ and $\log X_n=QM$. The products through $m-1$ can be written $b_i/D$ with positive integers $b_i,D\le\exp(CM)$ for a constant $C$ independent of $L$. Indeed, if $|a_{ij}|\le E$ and $U_j=u_j/v_j$ in lowest terms, one may take $D=\prod_{j<m}(u_jv_j)^E$, since $\log(u_jv_j)=O(3^j)$. On a further subsequence the full block of exponents is fixed. Use
 \[
- \prod_{j\ge n+L}U_j^{a_{ij}}=1+O\bigl(\exp(-3^L M+o(M))\bigr).
+        z_i=b_i x_i,\qquad v_i(Y)=\prod_{\nu<L} Y_\nu^{a_{i,m+\nu}}.
 \]
-Omitting the tail in the cleared form therefore costs at most $\exp((C+\lambda_1-3^L)M+o(M))$. If $3^L>(h+\epsilon)/\tau+1$, this error is smaller than the bound obtained from the assumed failure. Since $v_1(y)\to1$, Proposition~\ref{lower} applies with
-\[
- c_i=\lceil C+\lambda_i\rceil\ (i>1),\qquad
- c_1=\left\lceil C-\sum_{i>1}\lambda_i-\epsilon\lambda_1\right\rceil .
-\]
-The choices are consistent. With $\omega=h+1$ we have
-\[
- \sum_i(c_i+\omega)\le h(C+1+\omega)-\epsilon/(3\tau).
-\]
-First take $\tau$ small enough to make this nonpositive. Then fix $L$ satisfying both the tail condition and $3^L-1>h(C+1+1/\tau+\omega)$.
+The first transformed entry is $D\sum_i x_i\xi_{i,n}/v_1(y)$, where $v_1(y)\to1$. The same integer costs as above therefore satisfy \eqref{bounds}. Their shifts by $h+1$ satisfy Proposition~\ref{upper} once $L$ is large, because the strict margins depend only on the fixed final column. Choose this $L$ before extracting the block. Separation in the earlier columns now gives the same contradiction with Proposition~\ref{lower}.
 
-For these monomials the differential argument is unchanged, as every earlier variable separates every pair by at least two in absolute value.
-
-In the invariant case with column sum zero, take a column basis of positive rank. Any one of its columns can be replaced by some column outside it, since deleting that column preserves the span. The two resulting nonzero minors have monomial ratio with exponent differences at least two in every variable, all of the same sign by the original ordering. Thus the larger primitive monomial has degree at least $2\sum_{\nu<L}d_\nu=3^L-1$. A basis avoiding column $1$ exists and costs less than this under the shifted weights. This gives the required invariant bound. The zero space and the case of nonzero column sum are as before. The shift by $\omega$ now yields the same contradiction as in Theorem~\ref{main}.
+For each of the finitely many possible final gaps $k_n$, take $\mu_i=\max(0,k_n-\epsilon)$. The spread on $J$ is at least $k_n(|J|-1)$, so the maximum of the finitely many stage thresholds works. Finally take the least $n$ with $X_{n+1}\ge H^{2h+2}$. Then $H\le X_n$ and, for large $H$, $X_n<H^{2h+2}$. Thus the common bound applies with a margin of one since $k_n\ge2$. Truncation changes the weighted absolute value by at most
+\[
+ O\bigl(H^h X_{n+1}^{-1+o(1)}\bigr)=O(H^{-2}),
+\]
+by summing the bounds on $|\log U_j|$ as in Lemma~\ref{tail}. Apply \eqref{varfinite} with $(2h+2)\eta<\min(1,\epsilon)$ to conclude.
 \end{proof}
 
 \section{Box counts}\label{counting}
@@ -479,49 +487,48 @@ Split each coordinate into zero, with $B_i=1$, or $B_i/2\le|b_i|<B_i$ with dyadi
 \end{proof}
 
 \begin{lemma}\label{smoothing}
-For $m\ge1$, $K\ge 2m$ integers, $0<u<1/2$ and $Ku\ge1$, the absolute box error for a rotation by $\alpha\in\R^s$ over $N$ consecutive integers is at most a constant depending on $m,s$ times
+Let $m\ge0$, $K\ge1$ be integers, $u>0$ and $Ku\ge1$. For a rotation by $\alpha\in\R^s$ over $N$ consecutive integers the absolute box error is at most
 \[
- Nu+N(Ku)^{1-2m}
+ Ns\left(3u+\frac{3(m+1)^{2m+1}}{(Ku)^{2m}}\right)
    +\sum_{0<|b|_\infty\le K}
       \frac{\min(N,\|b\cdot\alpha\|^{-1})}{R(b)} .
 \]
 A reciprocal at zero is interpreted as infinity.
 \end{lemma}
 \begin{proof}
-Set $D=\fl{K/m}$ and on $\T$ use
+Write $e(x)=\exp(2\pi i x)$, $Q=2K+1$ and $D=1+\fl{K/(m+1)}$. Set
 \[
- F_D(x)=D^{-1}\left|\sum_{\ell=0}^{D-1}e^{2\pi i\ell x}\right|^2,\qquad
- G(x)=F_D(x)^m\Big/\int_{\T} F_D^m .
+ S_D(x)=\sum_{\ell=0}^{D-1}e(\ell x),\qquad G(x)=|S_D(x)|^{2(m+1)}.
 \]
-The geometric sum and $2\|x\|\le|\sin\pi x|\le\pi\|x\|$ give
-$F_D(x)\ll D/(1+D\|x\|)^2$ and $F_D(x)\gg D$ for $\|x\|\le1/(4D)$. Thus the denominator is $\gg_m D^{m-1}$ and the mass of $G$ on $\|x\|\ge u$ is $O_m((Ku)^{1-2m})$. Its degree is $m(D-1)\le K$.
+The degree of $G$ is at most $K$. Thus $\sum_{j=0}^{Q-1}G(x-j/Q)$ is constant, say $A_0=Q\widehat G(0)\ge G(0)=D^{2m+2}$. Similarly $\sum_{j=0}^{Q-1}|S_D(x-j/Q)|^2=QD$. Keeping this last quadratic factor intact and bounding the other $m$ by the geometric sum estimate gives
+\[
+ \frac1{A_0}\sum_{\substack{0\le j<Q\\\|x-j/Q\|\ge u}}G(x-j/Q)
+ \le \frac{QD\,u^{-2m}}{D^{2m+2}}
+ \le \frac{3(m+1)^{2m+1}}{(Ku)^{2m}}=:E .
+\]
 
-Enlarge and shrink each interval on the circle by $u$ at both ends, using the whole circle or the empty set if necessary. Convolve the two box indicators with $\prod_iG(x_i)$. For a point in the original box every displacement with all coordinates of distance less than $u$ stays in the enlarged box. For a point outside, every such displacement misses the shrunken box. Thus adding the tail bound times $s$ to the upper convolution and subtracting it from the lower gives pointwise bounds even at endpoints. The volumes change by at most $2su$. A nonconstant Fourier coefficient has modulus at most $1/R(b)$ by integration over intervals and unit kernel mass. Sum the resulting finite Fourier expansions along the orbit. Each geometric sum has modulus at most $\min(N,\|b\cdot\alpha\|^{-1})$, independently of the starting point.
+For an interval $[a,b)$ take $f(x)=A_0^{-1}\sum_{j=0}^{L-1}G(x-t-j/Q)$.
+For the upper approximation take $t=a-u$ and $L=\min(Q,\lceil Q(b-a+2u)\rceil)$. For the lower one take $t=a+u$ and $L=\max(0,\lceil Q(b-a-2u)\rceil)$. Both functions take values in $[0,1]$. In the first case each omitted grid point is at circle distance at least $u$ from any point inside the interval. In the second case each retained grid point is that far from any point outside it. Thus $f_- - E\le\mathbf1_{[a,b)}\le f_+ + E$, including at the endpoints.
+
+The means $L/Q$ differ from $b-a$ by at most $3u$ since $1/Q\le u$. For $0<|n|\le K$, $|\widehat G(n)|\le A_0/Q$ and the geometric sum in the translate index is bounded by $Q/|n|$. Hence $|\widehat f(n)|\le 1/|n|$. Multiplying the approximations over coordinates costs at most $sE$ pointwise, by telescoping the products of $[0,1]$-valued factors. The constant terms differ from the volume by at most $3su$, and the other coefficients are bounded by $1/R(b)$. Summing along the orbit gives the result.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{boxes}]
-Choose $0<\sigma<\min(k/3,\eta/3)$ and $(2m-1)\sigma>k$. Set $K=\fl{p^{k-\sigma}/4}$, $u=p^\sigma/K$. The first two terms of Lemma~\ref{smoothing} are $O(p^{2\sigma}+1)$. Since $2K\le p^{k-\sigma}$, Lemma~\ref{spacing} and \eqref{frequency} with $\gamma=\eta/2$ bound the final term by $O(p^{\eta/2}(\log p)^{s+1})$. For the limit take $K=N$, $u=N^{-1+\sigma'}$ with $0<\sigma'<\min(1/2,\eta)$ and $(2m-1)\sigma'>1$. Use \eqref{freqinf} with $U=2N$ and $\gamma=\eta/2$. These choices apply once the respective parameters are large. The bounded remaining cases follow from the trivial error $N$.
+Choose $0<\sigma<\min(k/3,\eta/3)$ and $2m\sigma>k$. Set $K=\fl{p^{k-\sigma}/4}$, $u=p^\sigma/K$. The first two terms of Lemma~\ref{smoothing} are $O(p^{2\sigma}+1)$. Since $2K\le p^{k-\sigma}$, Lemma~\ref{spacing} and \eqref{frequency} with $\gamma=\eta/2$ bound the final term by $O(p^{\eta/2}(\log p)^{s+1})$. For the limit take $K=N$, $u=N^{-1+\sigma'}$ with $0<\sigma'<\min(1/2,\eta)$ and $2m\sigma'>1$. Use \eqref{freqinf} with $U=2N$ and $\gamma=\eta/2$. These choices apply once the respective parameters are large. The bounded remaining cases follow from the trivial error $N$.
 \end{proof}
 
-\clearpage
 \section{Formal verification and scope}\label{verification}
-The \href{\repo/tree/a29b211cb5c9887ea1a3277442847c0c4b399bb2}{Lean 4 development at commit \code{a29b211}} does not prove the direct assertion of Theorem~\ref{main}. The formalization assumes the finite estimate. It does not cover the application of the Subspace Theorem, the minor estimates, the pigeonhole proof of the converse for general boxes, Corollary~\ref{vary} and the passage from separation to box counts.
+The \href{\repo}{Lean 4 development} proves Theorems~\ref{main}, \ref{limit}, \ref{boxes} and~\ref{vary} under the stated hypotheses. It indexes the factors from zero. The root package uses Lean 4.36.0 for the elementary and analytic arguments. The separate \code{adelic} package uses Lean 4.35.0-rc3 with pinned versions of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Subspace-Theorems} and \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a}{rational-power-floor-rigidity}. It compiles the shared modules with its own toolchain. The declarations below are in the namespace \code{FloorProduct}.
 
-The following results were checked with Lean 4.36.0 and the repository's pinned mathlib revision. All declarations are in \code{FloorProduct}, with $n=0$ corresponding to $j=1$.
-\begin{itemize}
-\item For real $A>1$, \code{geometricSum} and \code{stage\_eq} give the finite product identity. The lemma \code{boundary} proves the two-term relation for every positive integer sequence. The results \code{product\_limit}, \code{Decay.error} and \code{floor\_limit} cover convergence, positivity and error in Lemma~\ref{tail}.
-\item \code{FiniteEstimate} fixes $\epsilon,\eta>0$ before choosing a starting stage valid for all vectors in the common height range. Given this hypothesis for the same sequence and the prescribed minimum gap, \code{floor\_transfer} and \code{perturbation\_transfer} prove \code{LimitEstimate}. The one-sided estimate $W_x(\theta_j)-W_x(\Theta)\le CH^h/Y$ in \code{weighted\_error} suffices.
-\item \code{LimitEstimate.\allowbreak sparse} derives the second bound in \eqref{infinite} from the first. \code{LimitEstimate.\allowbreak nonzero} excludes integer relations by scaling. The theorem \code{floor\_transcendental} assumes finite estimates on every support $0,\ldots,h-1$ with $h\ge2$.
-\item The pigeonhole argument in \code{small\_form} leads to \code{LimitEstimate.optimal}. For $d\ge1$, \code{floor\_exponent} gives $w_d=d$ in the coefficient-vector formulation under the finite estimate for $0,\ldots,d$. It takes the least upper bound of exponents attained at unbounded heights. The polynomial evaluation identity is \code{form\_coeff}.
-\item For $T=P$, \code{floor\_separation} derives \eqref{frequency} from the corresponding finite estimate. For any $t$ satisfying the limit estimate on the augmented support, \code{limit\_separation} gives \eqref{freqinf} with $t$ in place of $\Theta$, including bounded frequencies.
-\item \code{Region} asks for one omitted index and a pair of exponents witnessing each inequality. Omitting a maximum cost and taking the extreme exponents gives \eqref{region}. The result \code{BoxEstimate.finite} assumes the estimate for coefficient boxes and derives the common bound. The lemma \code{Region.shift} makes the choice of scale uniform over subsets for a fixed additive cost.
-\item \code{differential\_loss} derives \eqref{step} from the numerical hypotheses \eqref{deg}, \eqref{recovery} and \eqref{order}. The results \code{rank\_bound} and \code{shift\_contradiction} assume the dimension bound, boundedness above and a \code{RankStep} at each positive value.
-\end{itemize}
+\paragraph{Arithmetic and geometry.}
+The theorem \code{block\_nonvanishing} gives Lemma~\ref{generic}. The Lean proof encodes eventual relations using an ultrafilter. In the namespace \code{Rank}, \code{pivot\_ideals} proves Lemma~\ref{gcd}, and \code{ideal\_bound} gives \eqref{two}. The theorem \code{asymptotic\_block\_bound} proves Proposition~\ref{lower} with the $o(M)$ errors at the real place. The formalization constructs both weighted families and applies the Subspace Theorem to their common span. The proof of \code{Geometry.profile\_bound} gives Proposition~\ref{upper} for the general exponent array.
+
+\paragraph{From blocks to products.}
+The theorem \code{finite\_estimates} combines the bounds. The formal proof rounds costs on a fixed grid in place of taking limits of logarithms. The file \code{adelic/Paper.lean} gives \code{rational\_boxes}, \code{rational\_converse} and \code{rational\_region}, including the two relative interiors. The real-base converse is \code{box\_converse}. The declaration \code{floor\_finite\_sharp} includes the obstruction at every stage. The theorems \code{rational\_limit} and \code{rational\_discrepancy} give the polynomial exponents and both box errors. The latter uses the finite Fourier grid in \code{smoothing}. For Theorem~\ref{vary}, \code{Varying.last\_box} and \code{Varying.last\_gap} give the finite bounds on the scale $X_n$. The limit assertion is in \code{Varying.all\_estimates}.
 
 \paragraph{Acknowledgements and use of AI.}
-The research notes supplied for this project contained the coefficient condition for floors and the differential argument. OpenAI Codex was used to develop and check the arguments from those notes, including the extension to perturbed sequences, draft and revise the English manuscript, compare the cited results and write and run the Lean proofs. The computational checks do not imply independent human review.
+The research notes supplied for this project contained the coefficient condition for floors and the differential argument. OpenAI Codex was used to develop and check the arguments, extend them to perturbations, compare cited results, revise the English text and write and run the Lean proofs. A comment from Gemini prompted the clarification about the common finite-place basis in Section~\ref{arithmetic}. The computational checks do not imply independent human review.
 
-\clearpage
 \begin{thebibliography}{9}
 \bibitem{Bilu}
 Y.~F. Bilu, \emph{The many faces of the Subspace Theorem}, Ast\'erisque \textbf{317} (2008), Exp.~967, 1--38. Theorem numbering follows \href{https://arxiv.org/pdf/0907.2098v1}{arXiv:0907.2098v1}, pp.~4--5.
