@@ -1,3 +1,5 @@
+module
+
 import RankIdealBound
 
 open FloorProduct.Rank

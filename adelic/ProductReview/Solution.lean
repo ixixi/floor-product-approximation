@@ -1,4 +1,8 @@
-import Paper
+module
+
+public import Paper
+
+public section
 open Polynomial
 
 open Filter Finset Classical

@@ -1,3 +1,5 @@
+module
+
 import VaryingResult
 
 open FloorProduct

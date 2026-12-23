@@ -1,3 +1,5 @@
+module
+
 import PivotIdeals
 
 #check FloorProduct.Rank.pivot_ideals

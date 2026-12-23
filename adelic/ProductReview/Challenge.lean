@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Polynomial.OfFn
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Algebra.Polynomial.OfFn
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+public section
 open Polynomial
 set_option warningAsError false
 
