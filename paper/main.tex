@@ -23,10 +23,10 @@ pdftitle={Multiplicative Diophantine approximation for products of integer parts
 \newcommand{\cM}{\mathcal M}
 \newcommand{\htp}{\mathcal H}
 \newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\repo}{https://github.com/ixixi/floor-product-approximation/tree/paper-20261224-rc1}
+\newcommand{\repo}{https://github.com/ixixi/floor-product-approximation/tree/paper-20261224}
 \title{\bfseries Multiplicative Diophantine approximation for products of integer parts of rational powers}
-\author{YURI ODAGIRI}
-\date{Preprint \enspace$\cdot$\enspace 24 December 2026}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 24 December 2026\\[2pt]\small \href{https://doi.org/10.5281/zenodo.25584556}{doi:10.5281/zenodo.25584556}\enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
@@ -521,7 +521,7 @@ Choose $0<\sigma<\min(k/3,\eta/3)$ and $2m\sigma>k$. Set $K=\fl{p^{k-\sigma}/4}$
 \end{proof}
 
 \section{Formal verification and scope}\label{verification}
-The proofs of Theorems~\ref{main}, \ref{limit}, \ref{boxes} and~\ref{vary} are in the \href{\repo}{Lean 4 library}. The formalization indexes the factors from zero. The root package uses Lean 4.36.0 for the elementary and analytic arguments. The current \href{https://github.com/ixixi/floor-product-approximation/tree/paper-20261224-rc1/adelic}{\code{adelic} package} uses Lean 4.35.0-rc3 with pinned versions of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Subspace-Theorems} (\code{e345643}) and \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205}{rational-power-floor-rigidity} (\code{5094f5c}). It compiles the shared modules with its own toolchain. The declarations below are in the namespace \code{FloorProduct}.
+The proofs of Theorems~\ref{main}, \ref{limit}, \ref{boxes} and~\ref{vary} are in the \href{\repo}{Lean 4 library}. The formalization indexes the factors from zero. The root package uses Lean 4.36.0 for the elementary and analytic arguments. The current \href{https://github.com/ixixi/floor-product-approximation/tree/paper-20261224/adelic}{\code{adelic} package} uses Lean 4.35.0-rc3 with pinned versions of \href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}{Subspace-Theorems} (\code{e345643}) and \href{https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205}{rational-power-floor-rigidity} (\code{5094f5c}, companion paper \href{https://doi.org/10.5281/zenodo.25584540}{doi:10.5281/zenodo.25584540}). It compiles the shared modules with its own toolchain. The declarations below are in the namespace \code{FloorProduct}.
 
 \paragraph{Arithmetic and geometry.}
 The theorem \code{block\_nonvanishing} gives Lemma~\ref{generic}. The Lean proof encodes eventual relations using an ultrafilter. In the namespace \code{Rank}, \code{pivot\_ideals} proves Lemma~\ref{gcd}, and \code{ideal\_bound} gives \eqref{two}. The theorem \code{asymptotic\_block\_bound} proves Proposition~\ref{lower} with the $o(M)$ errors at the real place. The formalization constructs both weighted families and applies the Subspace Theorem to their common span. The proof of \code{Geometry.profile\_bound} gives Proposition~\ref{upper} for the general exponent array.
