@@ -28,8 +28,8 @@ For a nonintegral rational $A>1$, the estimates inside the region and at the lim
 Let $A>1$ be real and set $X_j=A^{3^j}$ for $j\ge 1$. For a positive integer sequence $T$ define
 
 $$
-U_j=T_j/X_j,\qquad \theta_j=T_j\left(\prod_{i<j} T_i\right)^{-2},
-\qquad \Theta=A^3\left(\prod_{j\ge1}U_j\right)^{-2}.
+U_j=T_j/X_j,\qquad \theta_j=T_j\Bigl(\prod_{i \lt j} T_i\Bigr)^{-2},
+\qquad \Theta=A^3\Bigl(\prod_{j\ge1}U_j\Bigr)^{-2}.
 $$
 
 The Lean index $n$ corresponds to $j=n+1$. The theorem [`product_limit`](FloorProduct/ProductLimit.lean) proves absolute convergence of the logarithms, positivity of the product and $\theta_j\to\Theta>0$ under $\log(1+|T_j-X_j|)=o(3^j)$. For $P_j=\lfloor X_j\rfloor$, [`floor_limit`](FloorProduct/Error.lean) gives $|\theta_j-\Theta|\le C/P_j$ for all sufficiently large $j$. These results require no arithmetic hypothesis on $A$.
