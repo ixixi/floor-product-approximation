@@ -1,10 +1,29 @@
 # Multiplicative approximation for products of integer parts
 
-[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · Yuri Odagiri
 
-The [combined Lean proof](adelic/Paper.lean) establishes the sharp finite coefficient region, the exact exponents $w_d(\Theta)=d$ for all $d\ge1$, and the box counting errors for rotations by distinct nonzero powers. The [varying-exponent theorem](adelic/VaryingResult.lean) allows the exponents to change order at every stage. The results apply to the floors of powers of any nonintegral rational base greater than one, including perturbations as specified below.
+Take a nonintegral rational $A>1$, for instance $3/2$. For $j\ge1$ put
 
-## Products
+$$
+P_j=\lfloor A^{3^j}\rfloor,\qquad
+\theta_j=\frac{P_j}{(P_1\cdots P_{j-1})^2}.
+$$
+
+Every $\theta_j$ is rational. How large can the integer coefficients of a linear combination of its powers be before exact cancellation becomes possible?
+
+For the powers $1,\theta_j,\theta_j^8$, the relation $(P_1\cdots P_{j-1})^2\theta_j-P_j=0$ already fits inside the common coefficient bound $P_j$. Yet for all sufficiently large $j$, **no nonzero integer relation** exists under the unequal bounds
+
+$$
+|x_0|\le P_j^{0.9},\qquad |x_1|\le P_j^{6.9},\qquad |x_8|\le P_j^{6.9}.
+$$
+
+Theorem 1.1 determines the relative interior of the region of nonnegative exponents for which exact relations eventually disappear. In this interior it gives a quantitative lower bound weighted by the product of the nonzero coefficient sizes divided by the largest of them.
+
+At the limit $\Theta=\lim_j\theta_j$, Theorem 1.2 gives **$w_d(\Theta)=d$ for every integer $d\ge1$**. Here $w_d$ is the supremum of the exponents $w$ for which infinitely many integer polynomials $f$ of degree at most $d$ satisfy $0<|f(\Theta)|<H(f)^{-w}$, with $H(f)$ the largest absolute coefficient. Theorem 1.3 bounds the absolute counting error for rotations by distinct nonzero integral powers of $\Theta$ by $O_\eta(N^\eta)$ for every $\eta>0$, uniformly over starting indices and half-open axis-parallel boxes.
+
+## Perturbing the floors
+
+For a nonintegral rational $A>1$, the estimates inside the region and at the limit survive replacing every $P_j$ by a positive integer $T_j$ satisfying $\log(1+|T_j-A^{3^j}|)=o(3^j)$. The following normalization also makes sense for real bases.
 
 Let $A>1$ be real and set $X_j=A^{3^j}$ for $j\ge 1$. For a positive integer sequence $T$ define
 
@@ -17,7 +36,7 @@ The Lean index $n$ corresponds to $j=n+1$. The theorem [`product_limit`](FloorPr
 
 ## Arithmetic hypothesis and conclusions
 
-The direct bound assumes a nonintegral rational $A>1$. Fix $h\ge 2$ distinct integer exponents $e_i$ with minimum gap $k$. For $x\in\mathbb Z^h$ set
+For the direct bound take a nonintegral rational $A>1$ and a sequence $T$ satisfying the small-error condition above. Fix $h\ge 2$ distinct integer exponents $e_i$ with minimum gap $k$. For $x\in\mathbb Z^h$ set
 
 $$
 H=\max_i |x_i|,\qquad B=\prod_i\max(1,|x_i|),\qquad
@@ -26,7 +45,7 @@ $$
 
 [`FiniteEstimate T e k`](FloorProduct/Forms.lean) states that for every $\epsilon,\eta>0$, at all sufficiently large stages, **every** vector with $1\le H\le T_j^{k-\epsilon}$ satisfies $W_x(\theta_j)\ge T_j^{-\eta}$. The stage threshold is independent of $x$. The theorem [`boundary`](FloorProduct/Basic.lean) exhibits an exact two-term relation at the endpoint scale.
 
-For nonnegative coordinate bounds $\mu_i$, the coefficient condition is
+More generally, fix nonnegative $\mu_i$ and take $|x_i|\le T_j^{\mu_i}$. For every $\eta>0$, the [combined Lean proof](adelic/Paper.lean) gives the same bound $W_x(\theta_j)\ge T_j^{-\eta}$ for all nonzero vectors in this box at every sufficiently late stage if
 
 $$
 \sum_{i\in J}\mu_i-\max_{i\in J}\mu_i < \max_{i\in J}e_i-\min_{i\in J}e_i \qquad (|J|\ge2).
@@ -53,7 +72,7 @@ For floors the two-term relation fits the common side $P_j^k$ at **every stage**
 
 ## Varying exponents
 
-Let $u_{ij}$ be bounded integers with $|u_{ij}-u_{\ell j}|\ge2$ for $i\ne\ell$ at all sufficiently large stages. For $\xi_{i,n}=\prod_{j\le n} U_j^{u_{ij}}$, the sufficient box conditions depend only on the final column $u_{\cdot n}$. In [Theorem 5.1](adelic/VaryingResult.lean), `Varying.last_box` gives the lower bound $X_n^{-\eta}$ for the weighted form at every sufficiently late stage satisfying those inequalities. Taking $k_n$ to be the minimum gap in that column, `Varying.last_gap` covers $H\le X_n^{k_n-\epsilon}$. The limit bound $H^{-\epsilon}$ is part of `Varying.all_estimates`.
+The [varying-exponent theorem](adelic/VaryingResult.lean) allows the order of the powers to change at every stage. Let $u_{ij}$ be bounded integers with $|u_{ij}-u_{\ell j}|\ge2$ for $i\ne\ell$ at all sufficiently large stages. For $\xi_{i,n}=\prod_{j\le n} U_j^{u_{ij}}$, the sufficient box conditions depend only on the final column $u_{\cdot n}$. In Theorem 5.1, `Varying.last_box` gives the lower bound $X_n^{-\eta}$ for the weighted form at every sufficiently late stage satisfying those inequalities. Taking $k_n$ to be the minimum gap in that column, `Varying.last_gap` covers $H\le X_n^{k_n-\epsilon}$. The limit bound $H^{-\epsilon}$ is part of `Varying.all_estimates`.
 
 ## Reproduce the checks
 
