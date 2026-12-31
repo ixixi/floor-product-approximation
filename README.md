@@ -21,6 +21,8 @@ Theorem 1.1 determines the relative interior of the region of nonnegative expone
 
 At the limit $\Theta=\lim_j\theta_j$, Theorem 1.2 gives **$w_d(\Theta)=d$ for every integer $d\ge1$**. Here $w_d$ is the supremum of the exponents $w$ for which infinitely many integer polynomials $f$ of degree at most $d$ satisfy $0<|f(\Theta)|<H(f)^{-w}$, with $H(f)$ the largest absolute coefficient. Theorem 1.3 bounds the absolute counting error for rotations by distinct nonzero integral powers of $\Theta$ by $O_\eta(N^\eta)$ for every $\eta>0$, uniformly over starting indices and half-open axis-parallel boxes.
 
+The Lean 4 proofs of Theorems 1.1–1.3 and 5.1 assume no unproved external theorem. The [checks in both builds](#reproduce-the-checks) report no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Perturbing the floors
 
 For a nonintegral rational $A>1$, the estimates inside the region and at the limit survive replacing every $P_j$ by a positive integer $T_j$ satisfying $\log(1+|T_j-A^{3^j}|)=o(3^j)$. The following normalization also makes sense for real bases.
@@ -87,7 +89,7 @@ lake env lean -DwarningAsError=true checks/Verify.lean
 lake env lean -DwarningAsError=true checks/Applications.lean
 ```
 
-[Examples](checks/Examples.lean) checks the first three stages at $A=3/2$, an endpoint relation, negative powers and a zero coefficient. [Verify](checks/Verify.lean) prints definitions, theorem types and axiom dependencies. [Application checks](checks/Applications.lean) include boundary cases and a separate audit. The 132 proofs inspected by `Verify` and 57 by `Applications` use only `propext`, `Classical.choice` and `Quot.sound`.
+[Examples](checks/Examples.lean) checks the first three stages at $A=3/2$, an endpoint relation, negative powers and a zero coefficient. [Verify](checks/Verify.lean) prints definitions, theorem types and axiom dependencies for 132 proofs. [Application checks](checks/Applications.lean) include boundary cases and a separate audit of 57 proofs.
 
 The [adelic package](adelic/lakefile.toml) uses Lean 4.35.0-rc3 to match the pinned [Subspace-Theorems](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc) and [rational-power-floor-rigidity at 5094f5c](https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205) libraries. Run the following commands from the repository root using elan. This package compiles shared modules from the parent directory with its own dependencies.
 
@@ -101,7 +103,7 @@ for file in Verify*.lean RankVerify.lean; do
 done
 ```
 
-The combined checks cover 321 distinct declarations. Only `propext`, `Classical.choice` and `Quot.sound` occur in their axiom lists. The checks in [VerifyPaper](adelic/VerifyPaper.lean) and [VerifyVarying](adelic/VerifyVarying.lean) print the final types as well as the axiom lists.
+The combined checks cover 321 distinct declarations. The checks in [VerifyPaper](adelic/VerifyPaper.lean) and [VerifyVarying](adelic/VerifyVarying.lean) print the final types as well as the axiom lists.
 
 ## Independent statements
 
