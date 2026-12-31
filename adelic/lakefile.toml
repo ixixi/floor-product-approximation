@@ -1,6 +1,6 @@
 name = "floor-product-adelic"
 version = "0.1.0"
-defaultTargets = ["FloorArithmetic", "Relations", "Threshold", "Monomials", "RealColumns", "Filtrations", "LogConnection", "WeightedArc", "Primitive", "Plucker", "Concrete", "Euler", "ConstantMatrix", "MonomialOrder", "StableArray", "DifferentialOrder", "StackFactor", "Normalized", "PrimeOrder", "Tensor", "RankColumns", "RankTest", "RankGrowth", "RankPieces", "RankComparison", "RankTriangle", "RankProjection", "RankBounds", "RankFree", "RankConcrete", "RankPivot", "RankDegree", "RankElimination", "RankGcd", "RankFinite", "RankJet", "RankDouble", "Cramer", "Coordinates", "Earlier", "Pivots", "Geometric", "RankCleared", "RankIdeal", "RankIdealBound", "RankLifts", "RankShift", "RankJetFlag", "RankJetEval", "RankTransport", "RankJetAggregate", "RankOptimal", "RankReal", "Paper", "VaryingResult", "ProfileBound", "Asymptotic", "PivotIdeals"]
+defaultTargets = ["FloorArithmetic", "Relations", "Threshold", "Monomials", "RealColumns", "Filtrations", "LogConnection", "WeightedArc", "Primitive", "Plucker", "Concrete", "Euler", "ConstantMatrix", "MonomialOrder", "StableArray", "DifferentialOrder", "StackFactor", "Normalized", "PrimeOrder", "Tensor", "RankColumns", "RankTest", "RankGrowth", "RankPieces", "RankComparison", "RankTriangle", "RankProjection", "RankBounds", "RankFree", "RankConcrete", "RankPivot", "RankDegree", "RankElimination", "RankGcd", "RankFinite", "RankJet", "RankDouble", "Cramer", "Coordinates", "Earlier", "Pivots", "Geometric", "RankCleared", "RankIdeal", "RankIdealBound", "RankLifts", "RankShift", "RankJetFlag", "RankJetEval", "RankTransport", "RankJetAggregate", "RankOptimal", "RankReal", "Paper", "VaryingResult", "ProfileBound", "Asymptotic", "Subsequence", "AnalyticBounds", "PivotIdeals"]
 
 [leanOptions]
 autoImplicit = false
@@ -190,6 +190,12 @@ name = "ProfileBound"
 
 [[lean_lib]]
 name = "Asymptotic"
+
+[[lean_lib]]
+name = "Subsequence"
+
+[[lean_lib]]
+name = "AnalyticBounds"
 
 [[lean_lib]]
 name = "PivotIdeals"

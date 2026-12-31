@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · Yuri Odagiri
 
-**Lean 4 formalization.** Every theorem and lemma in this paper has a Lean 4 proof. Lean also proves Proposition 4.1 and the [ultrafilter formulation of Proposition 3.2](adelic/Asymptotic.lean). The [combined proof](adelic/Paper.lean) establishes the arithmetic bounds for all perturbations satisfying the paper’s small-error condition. Lean [verifies that condition for floors](FloorProduct/Applications.lean). The proofs assume no unproved external theorem. The [checks in both builds](#reproduce-the-checks) show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
+**Lean 4 formalization.** Every theorem, lemma and proposition in the paper has a Lean 4 proof under its stated hypotheses. The proofs require no unproved external theorem. The [axiom checks](#reproduce-the-checks) show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 Take a nonintegral rational $A>1$, for instance $3/2$. For $j\ge1$ put
 
@@ -34,7 +34,9 @@ U_j=T_j/X_j,\qquad \theta_j=T_j\Bigl(\prod_{i \lt j} T_i\Bigr)^{-2},
 \qquad \Theta=A^3\Bigl(\prod_{j\ge1}U_j\Bigr)^{-2}.
 $$
 
-The Lean index $n$ corresponds to $j=n+1$. The theorem [`product_limit`](FloorProduct/ProductLimit.lean) proves absolute convergence of the logarithms, positivity of the product and $\theta_j\to\Theta>0$ under $\log(1+|T_j-X_j|)=o(3^j)$. For $P_j=\lfloor X_j\rfloor$, [`floor_limit`](FloorProduct/Error.lean) gives $|\theta_j-\Theta|\le C/P_j$ for all sufficiently large $j$. These results require no arithmetic hypothesis on $A$.
+The Lean index $n$ corresponds to $j=n+1$. The theorem [`product_limit`](FloorProduct/ProductLimit.lean) proves absolute convergence of the logarithms, positivity of the product and $\theta_j\to\Theta>0$ under $\log(1+|T_j-X_j|)=o(3^j)$.
+
+For $P_j=\lfloor X_j\rfloor$, Lean [verifies the small-error condition](FloorProduct/Applications.lean) and [`floor_limit`](FloorProduct/Error.lean) gives $|\theta_j-\Theta|\le C/P_j$ for all sufficiently large $j$. The [two-sided estimates](adelic/AnalyticBounds.lean) compare the squared denominator product with $T_j$ and bound the change in the weighted form when passing to the limit. These results require no arithmetic hypothesis on $A$.
 
 ## Arithmetic hypothesis and conclusions
 
@@ -64,13 +66,17 @@ For floors the two-term relation fits the common side $P_j^k$ at **every stage**
 | Result | Lean proof |
 | --- | --- |
 | Nonvanishing on a fixed block | [`block_nonvanishing`](adelic/FloorArithmetic.lean) |
-| Proposition 3.2 with $o(M)$ in each real bound | [`Rank.asymptotic_block_bound`](adelic/Asymptotic.lean) |
+| Proposition 3.2 on any selected subsequence, with a separate $o(M)$ error in each row | [`Rank.selected_block_bound`](adelic/Subsequence.lean#L152) |
+| Selecting a further subsequence from any given one and proving the same bound | [`Rank.subsequence_block_bound`](adelic/Subsequence.lean#L173) |
 | Successive projected gcds and the dimension estimate for a finite family | [`Rank.pivot_ideals`](adelic/PivotIdeals.lean), [`Rank.ideal_bound`](adelic/RankIdealBound.lean) |
 | Real projection using the cleared Laurent row | [`Rank.real_projection`](adelic/RankReal.lean) |
 | Proposition 4.1 for general Laurent monomials, including one variable | [`Geometry.profile_bound`](adelic/ProfileBound.lean) |
 | Strict region, common endpoint obstruction and exact relative interiors | [`rational_boxes`, `floor_finite_sharp`, `rational_region`](adelic/Paper.lean) |
 | Theorem 1.2, including transcendence and optimal polynomial exponents | [`rational_limit`](adelic/Paper.lean) |
+| Spacing and smoothing in Lemmas 6.1 and 6.2 | [`spacing_log`](FloorProduct/Discrepancy.lean#L43), [`smoothing`](FloorProduct/BoxCounts.lean#L160) |
 | Theorem 1.3, uniform over all starting indices and rectangles | [`rational_discrepancy`](adelic/Paper.lean) |
+
+In Proposition 3.2, $y$ is the block of normalized factors, $z$ the integer vector and $K$ the field of rational functions in the block variables. On a selected subsequence each rational polynomial in $(y,z)$ is eventually zero or eventually nonzero. [`Selected.space_eq`](adelic/Subsequence.lean#L115) identifies the annihilator of the $K$-span of the eventual relations on that same subsequence with the space in the [ultrafilter proof](adelic/Asymptotic.lean).
 
 ## Varying exponents
 
@@ -103,7 +109,7 @@ for file in Verify*.lean RankVerify.lean; do
 done
 ```
 
-The combined checks cover 321 distinct declarations. The checks in [VerifyPaper](adelic/VerifyPaper.lean) and [VerifyVarying](adelic/VerifyVarying.lean) print the final types as well as the axiom lists.
+The adelic checks cover 333 distinct declarations. [VerifyAsymptotic](adelic/VerifyAsymptotic.lean) checks the selection, the passage from ultrafilter relations to eventual relations and the two-sided analytic estimates. [VerifyPaper](adelic/VerifyPaper.lean) and [VerifyVarying](adelic/VerifyVarying.lean) print the final types and axiom lists for Theorems 1.1–1.3 and 5.1.
 
 ## Independent statements
 
