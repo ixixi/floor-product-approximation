@@ -120,7 +120,7 @@ theorem Selected.space_eq (hs : Selected A T z L σ) (hσ : StrictMono σ)
     Set.ext (hs.mem_iff hF)
   rw [selectedSpace, he, span_relations A (hF.trans hσ.tendsto_atTop) hT ht z L, orthogonalSpace]
 
-/-- The logarithmic upper bound of (3.2). At a zero there is no
+/-- The logarithmic upper bound (3.4) in Proposition 3.2. At a zero there is no
 restriction, in accordance with the convention log 0 = −∞. -/
 def rowBound (A : Base) (σ : ℕ → ℕ) (x : ℕ → ℚ) (b : ℤ) : Prop :=
   ∃ ε : ℕ → ℝ, ε =o[atTop] (fun m ↦ scale (σ m) * rate A) ∧
