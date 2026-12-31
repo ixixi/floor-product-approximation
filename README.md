@@ -2,6 +2,8 @@
 
 [Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · Yuri Odagiri
 
+**Lean 4 formalization.** Every theorem and lemma in this paper has a Lean 4 proof. Lean also proves Proposition 4.1 and the [ultrafilter formulation of Proposition 3.2](adelic/Asymptotic.lean). The [combined proof](adelic/Paper.lean) establishes the arithmetic bounds for all perturbations satisfying the paper’s small-error condition. Lean [verifies that condition for floors](FloorProduct/Applications.lean). The proofs assume no unproved external theorem. The [checks in both builds](#reproduce-the-checks) show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
+
 Take a nonintegral rational $A>1$, for instance $3/2$. For $j\ge1$ put
 
 $$
@@ -20,8 +22,6 @@ $$
 Theorem 1.1 determines the relative interior of the region of nonnegative exponents for which exact relations eventually disappear. In this interior it gives a quantitative lower bound weighted by the product of the nonzero coefficient sizes divided by the largest of them.
 
 At the limit $\Theta=\lim_j\theta_j$, Theorem 1.2 gives **$w_d(\Theta)=d$ for every integer $d\ge1$**. Here $w_d$ is the supremum of the exponents $w$ for which infinitely many integer polynomials $f$ of degree at most $d$ satisfy $0<|f(\Theta)|<H(f)^{-w}$, with $H(f)$ the largest absolute coefficient. Theorem 1.3 bounds the absolute counting error for rotations by distinct nonzero integral powers of $\Theta$ by $O_\eta(N^\eta)$ for every $\eta>0$, uniformly over starting indices and half-open axis-parallel boxes.
-
-**Lean 4 formalization.** Every theorem and lemma in this paper has a Lean 4 proof. Lean also proves Proposition 4.1 and the [ultrafilter formulation of Proposition 3.2](adelic/Asymptotic.lean). The [combined proof](adelic/Paper.lean) establishes the arithmetic bounds for all perturbations satisfying the paper’s small-error condition. Lean [verifies that condition for floors](FloorProduct/Applications.lean). The proofs assume no unproved external theorem. The [checks in both builds](#reproduce-the-checks) show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Perturbing the floors
 
